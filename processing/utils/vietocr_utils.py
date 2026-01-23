@@ -17,8 +17,14 @@ except ImportError:
     Predictor = None
     Cfg = None
 
-sys.path.append('/Volumes/Personal/Coding/3/processing')
-from config import VIETOCR_MODEL, VIETOCR_DEVICE
+# Import config from parent directory
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+try:
+    from config import VIETOCR_MODEL, VIETOCR_DEVICE
+except ImportError:
+    VIETOCR_MODEL = "vgg_transformer"
+    VIETOCR_DEVICE = "cpu"
 
 # Global predictor cache
 _PREDICTOR = None

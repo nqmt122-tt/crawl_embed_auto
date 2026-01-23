@@ -13,8 +13,13 @@ except ImportError:
     subprocess.check_call([sys.executable, "-m", "pip", "install", "sentence-transformers", "torch"])
     from sentence_transformers import SentenceTransformer
 
-sys.path.append('/Volumes/Personal/Coding/3/processing')
-from config import EMBEDDING_MODEL_NAME
+# Import config from parent directory
+import os
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+try:
+    from config import EMBEDDING_MODEL_NAME
+except ImportError:
+    EMBEDDING_MODEL_NAME = "intfloat/multilingual-e5-large"
 
 # Global variable to cache the model in memory
 _MODEL = None
